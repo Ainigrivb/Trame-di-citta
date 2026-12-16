@@ -139,10 +139,10 @@
   };
 
   /* ---------- georeferenziazione ortofoto ----------
-     Immagine 1558 x 936 px (bozza dell'autrice, 16/12). Georiferita confrontandola con la vecchia ortofoto
-     (file .pgw, EPSG:3857): pixel -> metri Web Mercator con una trasformazione affine. Circa 11 m per pixel. */
-  var GEO = { a: 11.1244549854, b: 0.1644567777, c: 858173.2534456084,
-              d: -0.0085730708, e: -11.1712939407, f: 5443025.523406177, W: 1558, H: 936, R: 6378137 };
+     Immagine 2576 x 1547 px (bozza dell'autrice, 16/12 sera, solo Sanremo). Georiferita confrontandola con le
+     ortofoto precedenti (file .pgw, EPSG:3857): pixel -> metri Web Mercator con una trasformazione affine. Circa 2 m per pixel. */
+  var GEO = { a: 1.9730137109, b: -0.0043261489, c: 863518.7336590631,
+              d: 0.0002311368, e: -1.9755239653, f: 5439176.959099444, W: 2576, H: 1547, R: 6378137 };
   function lonLatToPx(lon, lat) {
     var X = lon * Math.PI / 180 * GEO.R - GEO.c;
     var Y = Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * GEO.R - GEO.f;
@@ -563,7 +563,7 @@
       id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       x: tempPos.x, y: tempPos.y, lat: ll.lat, lon: ll.lon,
       title: $('#a-title').value.replace(/\s+/g, ' ').trim().slice(0, 60), ts: Date.now(), img: chosenImg,
-      f: pinFam, v: 2
+      f: pinFam, v: 3
     };
     photos.push(rec);
     if (!store.set('photos', photos)) { photos.pop(); msg(t('mem_full')); return; }
@@ -575,12 +575,12 @@
   (function migrate() {
     var changed = false;
     photos.forEach(function (p) {
-      if (p.v === 2) return;
+      if (p.v === 3) return;
       if (typeof p.lat === 'number' && typeof p.lon === 'number') {
         var q = lonLatToPx(p.lon, p.lat); p.x = q.x; p.y = q.y;
       }
       if (!p.f) p.f = 'inc';
-      p.v = 2; changed = true;
+      p.v = 3; changed = true;
     });
     if (changed) store.set('photos', photos);
   })();
@@ -596,10 +596,10 @@
     onTap: function () { if (selHunt) closeHunt(); }
   });
   photoMV = new MapView($('#photo-vp'), $('#photo-world'), $('#photo-pins'), {
-    w: GEO.W, h: GEO.H, scale: 1.4, maxScale: 4,
+    w: GEO.W, h: GEO.H, scale: 0.75, maxScale: 1.8,
     onFirst: function (mv, r) {
-      mv.s = Math.max(1.4, mv.minScale());
-      mv.tx = r.width * 0.5 - 700 * mv.s; mv.ty = r.height * 0.45 - 505 * mv.s;
+      mv.s = Math.max(0.75, mv.minScale());
+      mv.tx = r.width * 0.5 - 1150 * mv.s; mv.ty = r.height * 0.45 - 860 * mv.s;
     },
     onTap: function (x, y) {
       if (adding) { setTemp(Math.max(5, Math.min(GEO.W - 5, x)), Math.max(30, Math.min(GEO.H - 2, y))); }
