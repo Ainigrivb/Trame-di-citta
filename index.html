@@ -35,8 +35,21 @@
 
 <main>
 
+  <!-- Apertura: solo grafica -->
+  <section id="view-splash" class="view">
+    <div class="splash">
+      <div class="sp-top"><span>Sanremo</span><span>Workshop</span></div>
+      <div class="sp-stage"><svg class="sp-art" viewBox="0 0 360 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="circles"><circle class="sc" cx="140" cy="170" r="78" fill="#9D9B8B" style="--dx:-70px;--dy:-70px"/><circle class="sc" cx="220" cy="170" r="78" fill="#C6B181" style="--dx:70px;--dy:-70px"/><circle class="sc" cx="140" cy="250" r="78" fill="#9F7968" style="--dx:-70px;--dy:70px"/><circle class="sc" cx="220" cy="250" r="78" fill="#7D7592" style="--dx:70px;--dy:70px"/></g></svg></div>
+      <h1 class="sp-title">TRAME<br>DI CITTÀ</h1>
+      <div class="sp-bar"><i style="background:#9D9B8B"></i><i style="background:#C6B181"></i><i style="background:#9F7968"></i><i style="background:#7D7592"></i></div>
+      <button type="button" class="sp-go" id="sp-start"><span data-i18n="start"></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15 M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+  </section>
+
   <!-- Pagina 1: accesso e workshop -->
-  <section id="view-welcome" class="view active">
+  <section id="view-welcome" class="view">
     <div class="welcome">
       <h1 data-i18n="welcome_title">WORKSHOP</h1>
       <p class="intro" data-i18n="welcome_intro"></p>
@@ -61,7 +74,7 @@
   <section id="view-hunt" class="view">
     <div class="map-vp" id="hunt-vp">
       <div class="world" id="hunt-world">
-        <img src="img/mappa.png" width="2339" height="2090" alt="Mappa di Sanremo" draggable="false">
+        <img src="img/mappa.png" width="3600" height="2543" alt="Mappa di Sanremo" draggable="false">
       </div>
       <div class="pins" id="hunt-pins"></div>
     </div>
@@ -105,7 +118,20 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D4F31" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg>
         <span data-i18n="found"></span>
       </div>
+      <button type="button" class="link again" id="s-again" data-i18n="fun_again"></button>
       <button type="button" class="link" id="s-unmark" data-i18n="unmark"></button>
+    </div>
+
+    <!-- postilla: curiosità sul luogo, quando si trova la carta -->
+    <div class="fun" id="fun" hidden>
+      <div class="fun-card" role="dialog" aria-modal="true" aria-labelledby="fun-h">
+        <div class="fun-bar"></div>
+        <div class="fun-top"><span id="fun-h" data-i18n="fun_head"></span><span id="fun-place"></span></div>
+        <p id="fun-text"></p>
+        <button type="button" class="fun-ok" id="fun-ok"><span data-i18n="fun_ok"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15 M13 6l6 6-6 6"></path></svg>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -113,7 +139,7 @@
   <section id="view-photo" class="view">
     <div class="map-vp dark" id="photo-vp">
       <div class="world" id="photo-world">
-        <img src="img/ortofoto.jpg" width="1472" height="803" alt="Ortofoto di Sanremo" draggable="false">
+        <img src="img/ortofoto.jpg" width="1558" height="936" alt="Ortofoto di Sanremo" draggable="false">
       </div>
       <div class="pins" id="photo-pins">
         <div class="ppin temp" id="temp-pin" hidden>
@@ -121,8 +147,8 @@
             <ellipse cx="14" cy="47" rx="15" ry="5" fill="#FFFFFF" opacity="0.5"></ellipse>
             <ellipse cx="14" cy="47" rx="6" ry="2.2" fill="#000000" opacity="0.45"></ellipse>
             <path d="M14 24 L14 47" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"></path>
-            <circle cx="14" cy="13" r="11.5" fill="#111111" stroke="#3A3A3A" stroke-width="1"></circle>
-            <circle cx="10" cy="9" r="2.8" fill="#6B6B6B" opacity="0.85"></circle>
+            <circle id="temp-head" cx="14" cy="13" r="11.5" fill="#7D7592" stroke="#FFFFFF" stroke-width="2"></circle>
+            <circle cx="10" cy="9" r="2.8" fill="#FFFFFF" opacity="0.45"></circle>
           </svg>
         </div>
       </div>
@@ -172,6 +198,14 @@
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F2A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a3.5 3.5 0 1 0 .01 0"></path></svg>
         </div>
         <button type="button" class="outline" id="a-choose" data-i18n="choose_photo"></button>
+      </div>
+      <div class="poshead" data-i18n="color_head"></div>
+      <div class="colors" id="a-colors" role="group" data-i18n-aria="color_head">
+        <button type="button" data-f="ver" style="--c:#9D9B8B"></button>
+        <button type="button" data-f="via" style="--c:#C6B181"></button>
+        <button type="button" data-f="pat" style="--c:#9F7968"></button>
+        <button type="button" data-f="inc" style="--c:#7D7592"></button>
+        <span class="colname" id="a-colname"></span>
       </div>
       <div class="poshead" data-i18n="pos_head"></div>
       <div class="poshint" data-i18n="pos_hint"></div>

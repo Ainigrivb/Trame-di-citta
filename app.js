@@ -20,6 +20,7 @@
   /* ---------- testi ---------- */
   var T = {
     it: {
+      start: 'Inizia', color_head: 'Colore dello spillo', fun_head: 'Lo sapevi?', fun_ok: 'Continua', fun_again: 'Rileggi la curiosità',
       welcome_title: 'WORKSHOP',
       welcome_intro: 'Quattro pratiche per intrecciare rappresentazioni, indagini, osservazioni e racconti urbani.',
       p1: 'Indagare', p2: 'Leggere e interpretare', p3: 'Esplorare', p4: 'Raccontare',
@@ -43,6 +44,7 @@
       locating: 'Cerco la tua posizione…'
     },
     en: {
+      start: 'Start', color_head: 'Pin colour', fun_head: 'Did you know?', fun_ok: 'Continue', fun_again: 'Read the fun fact again',
       welcome_title: 'WORKSHOP',
       welcome_intro: 'Four practices to interweave representations, investigations, observations and urban stories.',
       p1: 'Investigate', p2: 'Read and interpret', p3: 'Explore', p4: 'Tell',
@@ -92,47 +94,67 @@
     moblenta: 'M4 20c10 0 2-8 8-8s-2-8 8-8 M4 20h.01',
     parcheggi: 'M12 3a9 9 0 1 0 .01 0z M9.5 17V7.5h3a2.5 2.5 0 0 1 0 5h-3'
   };
-  /* x, y = pixel della mappa (2339 x 2090). Abbinamento edificio -> tema scelto liberamente. */
+  /* x, y = pixel della mappa (3600 x 2543, MAPPA_APP aggiornata il 16/12). Abbinamento edificio -> tema scelto liberamente. */
   var CARDS = [
-    { id: 'hotelparis', x: 484, y: 1553, f: 'via', it: 'Parcheggi', en: 'Parking', d: ICON.parcheggi, mon: 'Hotel Paris',
+    { id: 'hotelparis', x: 763, y: 1922, f: 'via', it: 'Parcheggi', en: 'Parking', d: ICON.parcheggi, mon: 'Hotel Paris',
       r: 'Tra eleganza e storia mi puoi ammirare, vicino all’ingresso la carta dovrai cercare!' },
-    { id: 'exstazione', x: 577, y: 1583, f: 'via', it: 'Mobilità lenta', en: 'Slow mobility', d: ICON.moblenta, mon: 'Ex Stazione',
+    { id: 'exstazione', x: 910, y: 1970, f: 'via', it: 'Mobilità lenta', en: 'Slow mobility', d: ICON.moblenta, mon: 'Ex Stazione',
       r: 'Un tempo qui partivano tanti viaggiatori, cerca vicino alle vecchie tracce dei loro ricordi!' },
-    { id: 'casino', x: 579, y: 1461, f: 'via', it: 'Mobilità veloce e infrastrutture', en: 'Fast mobility and infrastructure', d: ICON.mobveloce, mon: 'Casinò',
+    { id: 'casino', x: 913, y: 1777, f: 'via', it: 'Mobilità veloce e infrastrutture', en: 'Fast mobility and infrastructure', d: ICON.mobveloce, mon: 'Casinò',
       r: 'Tra fortuna e grandi emozioni, cerca vicino alle sue eleganti decorazioni!' },
-    { id: 'mercato', x: 638, y: 1239, f: 'pat', it: 'Luoghi per l’istruzione', en: 'Places of education', d: ICON.istruzione, mon: 'Mercato Annonario',
+    { id: 'mercato', x: 1006, y: 1426, f: 'pat', it: 'Luoghi per l’istruzione', en: 'Places of education', d: ICON.istruzione, mon: 'Mercato Annonario',
       r: 'Tra profumi, colori e bancarelle, cerca vicino all’ingresso: la carta è lì che ti aspetta!' },
-    { id: 'brigida', x: 732, y: 1178, f: 'inc', it: 'Punti panoramici', en: 'Viewpoints', d: ICON.panoramici, mon: 'Piazza Santa Brigida',
+    { id: 'brigida', x: 1154, y: 1330, f: 'inc', it: 'Punti panoramici', en: 'Viewpoints', d: ICON.panoramici, mon: 'Piazza Santa Brigida',
       r: 'Nel cuore della Pigna sono arrivato, cerca dove un gradino ti ha accompagnato!' },
-    { id: 'sansiro', x: 694, y: 1356, f: 'ver', it: 'Attrezzature sportive', en: 'Sports facilities', d: ICON.sport, mon: 'Piazza San Siro',
+    { id: 'sansiro', x: 1094, y: 1611, f: 'ver', it: 'Attrezzature sportive', en: 'Sports facilities', d: ICON.sport, mon: 'Piazza San Siro',
       r: 'Tra storia e campane mi puoi trovare, vicino alla chiesa dovrai guardare!' },
-    { id: 'tecla', x: 971, y: 1534, f: 'inc', it: 'Spiagge', en: 'Beaches', d: ICON.spiagge, mon: 'Forte di Santa Tecla',
+    { id: 'tecla', x: 1531, y: 1893, f: 'inc', it: 'Spiagge', en: 'Beaches', d: ICON.spiagge, mon: 'Forte di Santa Tecla',
       r: 'Un’antica fortezza sul mare si affaccia, cerca vicino al suo ingresso e troverai la traccia!' },
-    { id: 'ariston', x: 974, y: 1287, f: 'pat', it: 'Attrazioni', en: 'Attractions', d: ICON.attrazioni, mon: 'Teatro Ariston',
+    { id: 'ariston', x: 1536, y: 1502, f: 'pat', it: 'Attrazioni', en: 'Attractions', d: ICON.attrazioni, mon: 'Teatro Ariston',
       r: 'Qui le canzoni fanno emozionare, vicino alla grande entrata dovrai cercare!' },
-    { id: 'colombo', x: 1018, y: 1230, f: 'inc', it: 'Piazze', en: 'Squares', d: ICON.piazze, mon: 'Piazza Colombo',
+    { id: 'colombo', x: 1605, y: 1412, f: 'inc', it: 'Piazze', en: 'Squares', d: ICON.piazze, mon: 'Piazza Colombo',
       r: 'Nel cuore di Sanremo c’è una piazza speciale, cerca vicino alla fontana principale!' },
-    { id: 'santuario', x: 652, y: 918, f: 'pat', it: 'Servizi sanitari', en: 'Health services', d: ICON.sanitari, mon: 'Santuario Nostra Signora Assunta',
+    { id: 'santuario', x: 1028, y: 919, f: 'pat', it: 'Servizi sanitari', en: 'Health services', d: ICON.sanitari, mon: 'Santuario Nostra Signora Assunta',
       r: 'Per arrivare quassù hai fatto un po’ di salita, cerca lungo la scalinata la tua prossima partita!' },
-    { id: 'ormond', x: 1762, y: 849, f: 'ver', it: 'Giardini e ville', en: 'Gardens and villas', d: ICON.giardini, mon: 'Villa Ormond',
+    { id: 'ormond', x: 2778, y: 811, f: 'ver', it: 'Giardini e ville', en: 'Gardens and villas', d: ICON.giardini, mon: 'Villa Ormond',
       r: 'Tra alberi e vialetti passeggiare è un piacere, cerca vicino a una panchina per poter vincere!' },
-    { id: 'nobel', x: 1917, y: 970, f: 'ver', it: 'Verde urbano', en: 'Urban green', d: ICON.verde, mon: 'Villa Nobel',
+    { id: 'nobel', x: 3023, y: 1003, f: 'ver', it: 'Verde urbano', en: 'Urban green', d: ICON.verde, mon: 'Villa Nobel',
       r: 'Qui visse un uomo di grande ingegno, cerca vicino alla villa e troverai il tuo segno!' }
   ];
 
-  /* ---------- georeferenziazione ortofoto (file .pgw, EPSG:3857 presunto) ---------- */
-  var GEO = { A: 3.49042330163051107, E: 863571.86531165079213679, F: 5438708.05339395441114902, W: 1472, H: 803, R: 6378137 };
+  /* curiosità mostrate quando si segna una carta come trovata (fonti: italia.it, sanremostoria.it, MiC, nobelprize.org) */
+  var FUN = {
+    hotelparis: { it: "Le palme del lungomare qui davanti sono un regalo: le donò alla città la zarina di Russia Maria Aleksandrovna, dopo l'inverno 1874–75 passato a Sanremo. Per ringraziarla, la passeggiata prese il suo nome: Corso Imperatrice.", en: "The palm trees on the seafront right here were a gift: Empress Maria Alexandrovna of Russia gave them to the town after spending the winter of 1874–75 in Sanremo. To thank her, the promenade was named after her: Corso Imperatrice." },
+    exstazione: { it: "Dove oggi passano bici e pedoni, dal 1872 correvano i treni lungo il mare. Quando la ferrovia è stata spostata più a monte, i vecchi binari sono diventati una pista ciclabile, e la stazione un punto con bar e noleggio bici.", en: "Where bikes and walkers pass today, trains ran along the sea from 1872. When the railway was moved inland, the old track became a cycle path, and the station a stop with a café and bike hire." },
+    casino: { it: "Il 29 gennaio 1951, nel Salone delle Feste di questo Casinò, nacque il Festival di Sanremo. Solo tre cantanti in gara, diretta alla radio, niente tv. Vinse Nilla Pizzi con «Grazie dei fiori».", en: "On 29 January 1951, in this Casino's ballroom, the Sanremo Festival was born. Only three singers took part, it was broadcast on radio, no TV. Nilla Pizzi won with “Grazie dei fiori”." },
+    mercato: { it: "Il Mercato Annonario è degli anni Cinquanta. Tra un banco del pesce e uno di frutta c'è una piccola biblioteca dove si prende un libro e se ne lascia un altro, e il primo piano è stato trasformato in spazi per la didattica. Una carta Istruzione al mercato, quindi, non è poi così strana!", en: "The covered market dates from the 1950s. Between the fish and fruit stalls there's a tiny library where you take a book and leave another, and the first floor has been turned into teaching spaces. So an Education card at the market isn't that strange after all!" },
+    brigida: { it: "La città vecchia si chiama Pigna perché, vista dall'alto, le sue case strette in cerchi ricordano le squame di una pigna. D'estate questa piazzetta diventa un cinema all'aperto.", en: "The old town is called Pigna (pine cone) because, seen from above, its houses packed in rings look like the scales of a pine cone. In summer this little square turns into an open-air cinema." },
+    sansiro: { it: "San Siro è il luogo di culto più antico di Sanremo: la chiesa di oggi è del XII secolo ed è stata costruita sui resti di una chiesetta paleocristiana. Il campanile, danneggiato nella Seconda guerra mondiale, è stato ricostruito.", en: "San Siro is the oldest place of worship in Sanremo: today's church dates from the 12th century and was built on the remains of an early Christian chapel. The bell tower, damaged in the Second World War, was rebuilt." },
+    tecla: { it: "Questo forte non fu costruito per difendere Sanremo dal mare, ma per tenere d'occhio i sanremesi! Genova lo fece innalzare nel 1755–56 dopo la rivolta del 1753. Poi è diventato caserma e, fino al 1997, carcere.", en: "This fort wasn't built to defend Sanremo from the sea, but to keep an eye on the people of Sanremo! Genoa had it built in 1755–56 after the 1753 uprising. Later it became a barracks and, until 1997, a prison." },
+    ariston: { it: "Il 31 maggio 1963 l'Ariston aprì con un film: «Gli ammutinati del Bounty» con Marlon Brando. Il nome viene dal greco e vuol dire «il migliore» (e ricorda il fondatore, Aristide Vacchino). Il Festival è arrivato qui solo nel 1977.", en: "On 31 May 1963 the Ariston opened with a film: “Mutiny on the Bounty” with Marlon Brando. The name comes from Greek and means “the best” (and recalls the founder, Aristide Vacchino). The Festival only moved here in 1977." },
+    colombo: { it: "Nel 1924 da questa piazza passava il primo Circuito automobilistico di Sanremo: auto da corsa dove oggi ci si siede a prendere un caffè.", en: "In 1924 the first Sanremo motor-racing circuit ran through this square: racing cars where people now sit for a coffee." },
+    santuario: { it: "Il santuario della Madonna della Costa ha origini antichissime: si parla di una chiesa già intorno al 1361. La sua cupola, alta circa 50 metri, da sempre è un punto di riferimento anche per chi naviga.", en: "The sanctuary of the Madonna della Costa is very old: a church is mentioned here around 1361. Its dome, about 50 metres high, has always been a landmark for sailors too." },
+    ormond: { it: "La villa di prima fu gravemente danneggiata dal terremoto del 1887, e la famiglia svizzera Ormond, che produceva sigari, ne fece costruire una nuova. Tra gli ospiti illustri ci fu anche l'imperatrice Elisabetta d'Austria, la famosa Sissi.", en: "The earlier villa was badly damaged by the 1887 earthquake, so the Swiss Ormond family, cigar makers, built a new one. Among its famous guests was Empress Elisabeth of Austria, the famous Sissi." },
+    nobel: { it: "Alfred Nobel, l'inventore della dinamite e del Premio Nobel, visse qui dal 1891 e qui morì nel 1896. Nel giardino c'è ancora un cannone che usava per i suoi esperimenti sulla gittata!", en: "Alfred Nobel, inventor of dynamite and founder of the Nobel Prize, lived here from 1891 and died here in 1896. The garden still has a cannon he used for his range experiments!" }
+  };
+
+  /* ---------- georeferenziazione ortofoto ----------
+     Immagine 1558 x 936 px (bozza dell'autrice, 16/12). Georiferita confrontandola con la vecchia ortofoto
+     (file .pgw, EPSG:3857): pixel -> metri Web Mercator con una trasformazione affine. Circa 11 m per pixel. */
+  var GEO = { a: 11.1244549854, b: 0.1644567777, c: 858173.2534456084,
+              d: -0.0085730708, e: -11.1712939407, f: 5443025.523406177, W: 1558, H: 936, R: 6378137 };
   function lonLatToPx(lon, lat) {
-    var x = lon * Math.PI / 180 * GEO.R;
-    var y = Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * GEO.R;
-    return { x: (x - (GEO.E - GEO.A / 2)) / GEO.A, y: ((GEO.F + GEO.A / 2) - y) / GEO.A };
+    var X = lon * Math.PI / 180 * GEO.R - GEO.c;
+    var Y = Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * GEO.R - GEO.f;
+    var det = GEO.a * GEO.e - GEO.b * GEO.d;
+    return { x: (GEO.e * X - GEO.b * Y) / det, y: (GEO.a * Y - GEO.d * X) / det };
   }
   function pxToLonLat(px, py) {
-    var x = (GEO.E - GEO.A / 2) + px * GEO.A;
-    var y = (GEO.F + GEO.A / 2) - py * GEO.A;
+    var X = GEO.a * px + GEO.b * py + GEO.c;
+    var Y = GEO.d * px + GEO.e * py + GEO.f;
     return {
-      lon: x / GEO.R * 180 / Math.PI,
-      lat: (2 * Math.atan(Math.exp(y / GEO.R)) - Math.PI / 2) * 180 / Math.PI
+      lon: X / GEO.R * 180 / Math.PI,
+      lat: (2 * Math.atan(Math.exp(Y / GEO.R)) - Math.PI / 2) * 180 / Math.PI
     };
   }
 
@@ -156,7 +178,8 @@
   MapView.prototype.fullH = function () { return this.o.h + (this.o.padBottom || 0); };
   MapView.prototype.minScale = function () {
     var r = this.rect();
-    return Math.max(r.width / this.o.w, r.height / this.fullH(), this.o.minScale || 0);
+    /* l'immagine copre sempre tutto lo schermo: niente sfondo oltre i bordi */
+    return Math.max(r.width / this.o.w, r.height / this.fullH());
   };
   MapView.prototype.apply = function () {
     var r = this.rect();
@@ -249,9 +272,10 @@
   /* ---------- stato ---------- */
   var found = store.get('found', {});
   var photos = store.get('photos', []);
+  var pinFamSaved = store.get('pinFam', 'inc');
   var reported = store.get('reported', {});
   var selHunt = null, selPhoto = null, adding = false, tempPos = null, chosenImg = null;
-  var huntMV = null, photoMV = null, currentView = 'welcome';
+  var huntMV = null, photoMV = null, currentView = 'splash';
 
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#4D4F31" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg>';
 
@@ -265,14 +289,16 @@
     $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
-    refreshHuntPins(); renderProgress(); renderHuntSheet(); renderPhotoPins(); renderViewSheet();
+    refreshHuntPins(); renderProgress(); renderHuntSheet(); renderPhotoPins(); renderViewSheet(); renderColorPick();
   }
 
   /* ---------- navigazione ---------- */
   function show(name) {
     currentView = name;
     $$('.view').forEach(function (v) { v.classList.toggle('active', v.id === 'view-' + name); });
-    $('#tabs').hidden = (name === 'welcome');
+    $('#tabs').hidden = (name === 'welcome' || name === 'splash');
+    $('#top').hidden = (name === 'splash');
+    if (name === 'splash') { var sp = $('#view-splash'); sp.classList.remove('play'); void sp.offsetWidth; sp.classList.add('play'); }
     $$('#tabs button').forEach(function (b) {
       if (b.dataset.tab === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
@@ -280,6 +306,9 @@
     if (name === 'photo' && photoMV) photoMV.apply();
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
   }
+
+  /* ---------- apertura ---------- */
+  $('#sp-start').addEventListener('click', function () { show('welcome'); });
 
   /* ---------- pagina 1 ---------- */
   var nickInput = $('#nick');
@@ -337,7 +366,7 @@
     $('#s-mon').style.color = fam.ink;
     $('#s-riddle').textContent = c.r;
     var f = !!found[c.id];
-    $('#s-mark').hidden = f; $('#s-done').hidden = !f; $('#s-unmark').hidden = !f;
+    $('#s-mark').hidden = f; $('#s-done').hidden = !f; $('#s-unmark').hidden = !f; $('#s-again').hidden = !f || !FUN[c.id];
   }
   function selectHunt(id) {
     selHunt = id;
@@ -350,7 +379,24 @@
   $('#s-mark').addEventListener('click', function () {
     if (!selHunt) return; found[selHunt] = true; store.set('found', found);
     refreshHuntPins(); renderProgress(); renderHuntSheet();
+    showFun(selHunt);
   });
+  /* postilla con la curiosità sul luogo */
+  function showFun(id) {
+    var c = CARDS.filter(function (x) { return x.id === id; })[0], f = FUN[id];
+    if (!c || !f) return;
+    var box = $('#fun');
+    box.style.setProperty('--fc', FAM[c.f].c);
+    $('#fun-place').textContent = c.mon;
+    $('#fun-text').textContent = f[lang] || f.it;
+    box.hidden = false;
+    box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
+    setTimeout(function () { $('#fun-ok').focus(); }, 50);
+  }
+  function hideFun() { $('#fun').hidden = true; }
+  $('#fun-ok').addEventListener('click', hideFun);
+  $('#fun').addEventListener('click', function (e) { if (e.target.id === 'fun') hideFun(); });
+  $('#s-again').addEventListener('click', function () { if (selHunt) showFun(selHunt); });
   $('#s-unmark').addEventListener('click', function () {
     if (!selHunt) return; delete found[selHunt]; store.set('found', found);
     refreshHuntPins(); renderProgress(); renderHuntSheet();
@@ -359,11 +405,17 @@
   $('#hz-out').addEventListener('click', function () { huntMV.zoomBy(1 / 1.4); });
 
   /* ---------- pagina 3: scatta sanremo ---------- */
-  var SPILLO = '<svg width="28" height="50" viewBox="0 0 28 50" aria-hidden="true">' +
-    '<ellipse cx="14" cy="47" rx="6" ry="2.2" fill="#000000" opacity="0.45"></ellipse>' +
-    '<path d="M14 24 L14 47" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"></path>' +
-    '<circle cx="14" cy="13" r="11.5" fill="#111111" stroke="#3A3A3A" stroke-width="1"></circle>' +
-    '<circle cx="10" cy="9" r="2.8" fill="#6B6B6B" opacity="0.85"></circle></svg>';
+  /* spillo: testa tonda del colore scelto da chi pubblica (una delle 4 famiglie), ago sottile */
+  function spillo(f) {
+    var fam = FAM[f] || FAM.inc;
+    return '<svg width="28" height="50" viewBox="0 0 28 50" aria-hidden="true">' +
+      '<ellipse cx="14" cy="47" rx="6" ry="2.2" fill="#000000" opacity="0.45"></ellipse>' +
+      '<path d="M14 24 L14 47" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"></path>' +
+      '<circle cx="14" cy="13" r="11.5" fill="' + fam.c + '" stroke="#FFFFFF" stroke-width="2"></circle>' +
+      '<circle cx="10" cy="9" r="2.8" fill="#FFFFFF" opacity="0.45"></circle></svg>';
+  }
+  var FAM_ORDER = ['ver', 'via', 'pat', 'inc'];
+  var pinFam = 'inc';
 
   function renderPhotoPins() {
     var box = $('#photo-pins');
@@ -373,7 +425,7 @@
       b.type = 'button'; b.className = 'ppin' + (selPhoto === p.id ? ' sel' : ''); b.dataset.id = p.id;
       b.dataset.x = p.x; b.dataset.y = p.y;
       b.setAttribute('aria-label', (p.title || t('untitled')) + ' (' + (i + 1) + ')');
-      b.innerHTML = SPILLO;
+      b.innerHTML = spillo(p.f);
       if (adding) { b.style.pointerEvents = 'none'; b.style.opacity = '.7'; }
       b.addEventListener('click', function () { selectPhoto(p.id); });
       box.insertBefore(b, $('#temp-pin'));
@@ -418,20 +470,43 @@
   function setTemp(x, y) {
     tempPos = { x: x, y: y };
     var tp = $('#temp-pin'); tp.dataset.x = x; tp.dataset.y = y; tp.hidden = false;
+    paintTemp();
     photoMV.place();
   }
+  function paintTemp() {
+    var head = $('#temp-head'); if (head) head.setAttribute('fill', FAM[pinFam].c);
+  }
+  function renderColorPick() {
+    $$('#a-colors button').forEach(function (b) {
+      var on = b.dataset.f === pinFam;
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', FAM[b.dataset.f][lang]);
+    });
+    $('#a-colname').textContent = FAM[pinFam][lang];
+    paintTemp();
+  }
+  $$('#a-colors button').forEach(function (b) {
+    b.addEventListener('click', function () { pinFam = b.dataset.f; store.set('pinFam', pinFam); renderColorPick(); });
+  });
   function msg(text) { $('#a-msg').textContent = text || ''; }
   function resetAddForm() {
     chosenImg = null; $('#a-title').value = ''; msg('');
+    renderColorPick();
     $('#a-thumb').innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F2A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a3.5 3.5 0 1 0 .01 0"></path></svg>';
     $('#file').value = '';
   }
+  /* parte di mappa ancora visibile sopra la scheda "Aggiungi foto" (frazione dell'altezza) */
+  function freeFrac() {
+    var r = photoMV.rect(), sh = $('#add-sheet');
+    var free = r.height - Math.min(sh.offsetHeight, r.height * 0.88);
+    return Math.max(0.12, Math.min(0.5, (free * 0.62) / r.height));
+  }
   function startAdd() {
     adding = true; selPhoto = null; resetAddForm();
-    var r = photoMV.rect(), w = photoMV.toWorld(r.left + r.width / 2, r.top + r.height * 0.28);
-    setTemp(Math.max(10, Math.min(GEO.W - 10, w.x)), Math.max(10, Math.min(GEO.H - 4, w.y)));
-    renderPhotoPins(); renderViewSheet();
     $('#add-sheet').classList.add('open'); $('#add-btn').hidden = true;
+    var r = photoMV.rect(), fy = freeFrac(), w = photoMV.toWorld(r.left + r.width / 2, r.top + r.height * fy);
+    setTemp(Math.max(10, Math.min(GEO.W - 10, w.x)), Math.max(30, Math.min(GEO.H - 4, w.y)));
+    renderPhotoPins(); renderViewSheet();
   }
   function endAdd() {
     adding = false; tempPos = null; $('#temp-pin').hidden = true;
@@ -477,7 +552,7 @@
     navigator.geolocation.getCurrentPosition(function (pos) {
       var p = lonLatToPx(pos.coords.longitude, pos.coords.latitude);
       if (!(p.x >= 0 && p.y >= 0 && p.x <= GEO.W && p.y <= GEO.H)) { msg(t('gps_out')); return; }
-      msg(''); setTemp(p.x, p.y); photoMV.centerOn(p.x, p.y, 0.5, 0.28);
+      msg(''); setTemp(p.x, p.y); photoMV.centerOn(p.x, p.y, 0.5, freeFrac());
     }, function () { msg(t('gps_denied')); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
   });
   $('#a-publish').addEventListener('click', function () {
@@ -487,28 +562,44 @@
     var rec = {
       id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       x: tempPos.x, y: tempPos.y, lat: ll.lat, lon: ll.lon,
-      title: $('#a-title').value.replace(/\s+/g, ' ').trim().slice(0, 60), ts: Date.now(), img: chosenImg
+      title: $('#a-title').value.replace(/\s+/g, ' ').trim().slice(0, 60), ts: Date.now(), img: chosenImg,
+      f: pinFam, v: 2
     };
     photos.push(rec);
     if (!store.set('photos', photos)) { photos.pop(); msg(t('mem_full')); return; }
     var id = rec.id; endAdd(); selectPhoto(id);
   });
 
+  /* foto salvate con la vecchia ortofoto: ricalcolo la posizione dalle coordinate */
+  pinFam = FAM[pinFamSaved] ? pinFamSaved : 'inc';
+  (function migrate() {
+    var changed = false;
+    photos.forEach(function (p) {
+      if (p.v === 2) return;
+      if (typeof p.lat === 'number' && typeof p.lon === 'number') {
+        var q = lonLatToPx(p.lon, p.lat); p.x = q.x; p.y = q.y;
+      }
+      if (!p.f) p.f = 'inc';
+      p.v = 2; changed = true;
+    });
+    if (changed) store.set('photos', photos);
+  })();
+
   /* ---------- avvio ---------- */
   buildHuntPins();
   huntMV = new MapView($('#hunt-vp'), $('#hunt-world'), $('#hunt-pins'), {
-    w: 2339, h: 2090, padBottom: 430, scale: 0.5986, minScale: 0.2, maxScale: 1.6,
+    w: 3600, h: 2543, scale: 0.38, maxScale: 1.2,
     onFirst: function (mv, r) {
-      mv.s = Math.max(0.5986, mv.minScale());
-      mv.tx = r.width * 0.5 - 700 * mv.s; mv.ty = r.height * 0.5 - 1330 * mv.s;
+      mv.s = Math.max(0.38, mv.minScale());
+      mv.tx = r.width * 0.5 - 1104 * mv.s; mv.ty = r.height * 0.5 - 1569 * mv.s;
     },
     onTap: function () { if (selHunt) closeHunt(); }
   });
   photoMV = new MapView($('#photo-vp'), $('#photo-world'), $('#photo-pins'), {
-    w: GEO.W, h: GEO.H, padBottom: 330, scale: 1.3, minScale: 0.3, maxScale: 3.5,
+    w: GEO.W, h: GEO.H, scale: 1.4, maxScale: 4,
     onFirst: function (mv, r) {
-      mv.s = Math.max(1.3, mv.minScale());
-      mv.tx = r.width * 0.5 - 700 * mv.s; mv.ty = r.height * 0.4 - 420 * mv.s;
+      mv.s = Math.max(1.4, mv.minScale());
+      mv.tx = r.width * 0.5 - 700 * mv.s; mv.ty = r.height * 0.45 - 505 * mv.s;
     },
     onTap: function (x, y) {
       if (adding) { setTemp(Math.max(5, Math.min(GEO.W - 5, x)), Math.max(30, Math.min(GEO.H - 2, y))); }
@@ -523,7 +614,7 @@
 
   applyLang();
   renderPhotoPins();
-  show('welcome');
+  show('splash');
 
   /* installazione come app: service worker per il funzionamento offline di base */
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {

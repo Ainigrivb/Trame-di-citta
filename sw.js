@@ -1,5 +1,5 @@
 /* Service worker: prima la rete, poi la copia salvata (così gli aggiornamenti arrivano subito). */
-var CACHE = 'tdc-v1';
+var CACHE = 'tdc-v5';
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 
